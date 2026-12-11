@@ -1,0 +1,27 @@
+name: book
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.13
+      # same packages the README installs; on windows the marker adds tzdata
+      - run: uv pip install -r kestrel/requirements.txt
+      - name: walk the book
+        run: |
+          source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate
+          python -m pytest -q tests | tee pytest.out
+          grep -qE '[1-9][0-9]* passed' pytest.out

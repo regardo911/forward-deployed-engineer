@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+
+# built when you run the book's scripts
+kestrel/out/
+kestrel/data/kestrel.db
+kestrel/takehome/bramble.db
+kestrel/takehome/emails.jsonl
+kestrel/takehome/SOP.md
+
+# the files you type and write inside kestrel/ as you follow the book
+kestrel/config.py
+kestrel/hello.py
+kestrel/pilot.py
+kestrel/clean.py
+kestrel/test_clean.py
+kestrel/server.py
+kestrel/agent.py
+kestrel/check.py
+kestrel/grader.py
+kestrel/score.py
+kestrel/NOTEBOOK.md
+kestrel/README.md
+kestrel/notes/
+kestrel/handoff/
